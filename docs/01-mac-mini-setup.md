@@ -86,6 +86,27 @@ make vm-ip
 The VM can have more than one address. Use the LAN/bridged address for Coolify,
 not the internal Multipass management address.
 
+## Start After Reboot
+
+Install the per-user macOS LaunchAgent:
+
+```sh
+make install-autostart
+```
+
+This starts the `coolify` VM when this macOS user logs in after a reboot. Once
+the VM is running, Docker restarts the Coolify containers automatically.
+
+Check the LaunchAgent:
+
+```sh
+launchctl print gui/$(id -u)/com.brianpattison.minicel.coolify-vm
+tail -n 50 ~/.minicel/autostart.log
+```
+
+If the Mac mini must run Coolify before any user logs in, replace this with a
+system LaunchDaemon.
+
 ## Useful VM Commands
 
 ```sh

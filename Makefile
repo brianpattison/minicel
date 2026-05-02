@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help check networks create-vm vm-ip coolify-command mdns
+.PHONY: help check networks create-vm vm-ip coolify-command mdns install-autostart
 
 help:
 	@printf '%s\n' \
@@ -12,7 +12,8 @@ help:
 		'  NETWORK_INTERFACE=en0 make create-vm  Create/start the Ubuntu VM' \
 		'  make vm-ip                         Print VM IP information' \
 		'  make coolify-command               Print the Coolify install command' \
-		'  MDNS_INTERFACE=enp0s2 make mdns     Enable minicel.local dashboard shortcut'
+		'  MDNS_INTERFACE=enp0s2 make mdns     Enable minicel.local dashboard shortcut' \
+		'  make install-autostart             Start the VM when this macOS user logs in'
 
 check:
 	@./scripts/check-multipass.sh
@@ -31,3 +32,6 @@ coolify-command:
 
 mdns:
 	@./scripts/enable-mdns-shortcut.sh
+
+install-autostart:
+	@./scripts/install-macos-autostart.sh

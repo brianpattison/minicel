@@ -62,9 +62,22 @@ immediately.
 | `NETWORK_INTERFACE=<name> make create-vm` | Create or start the `coolify` Ubuntu 24.04 VM with a bridged NIC. |
 | `make vm-ip` | Print the VM addresses known to Multipass and inside Ubuntu. |
 | `make coolify-command` | Print the current Coolify install command for the VM. |
+| `make install-autostart` | Install a per-user macOS LaunchAgent that starts the VM when you log in. |
 
 Script defaults can be overridden with environment variables or an uncommitted
 `.env` file. See `.env.example`.
+
+## Restart Behavior
+
+There are three startup layers:
+
+- macOS starts the Multipass daemon at boot.
+- `make install-autostart` starts the `coolify` VM when this macOS user logs in.
+- Coolify's Docker containers use restart policies inside the VM.
+
+This means a normal reboot followed by logging in should bring Coolify back at
+`http://minicel.local:8000`. If you need the VM to start before any user logs
+in, use a system LaunchDaemon instead of the per-user LaunchAgent.
 
 ## Network Naming
 
