@@ -63,6 +63,7 @@ immediately.
 | `make vm-ip` | Print the VM addresses known to Multipass and inside Ubuntu. |
 | `make coolify-command` | Print the current Coolify install command for the VM. |
 | `make install-autostart` | Install a per-user macOS LaunchAgent that starts the VM when you log in. |
+| `make uninstall-autostart` | Remove the autostart LaunchAgent and wrapper script. |
 
 Script defaults can be overridden with environment variables or an uncommitted
 `.env` file. See `.env.example`.

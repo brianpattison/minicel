@@ -107,6 +107,14 @@ tail -n 50 ~/.minicel/autostart.log
 If the Mac mini must run Coolify before any user logs in, replace this with a
 system LaunchDaemon.
 
+Remove the autostart LaunchAgent and wrapper script:
+
+```sh
+make uninstall-autostart
+```
+
+The log file at `~/.minicel/autostart.log` is left in place for reference.
+
 ## Useful VM Commands
 
 ```sh

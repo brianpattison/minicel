@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help check networks create-vm vm-ip coolify-command mdns install-autostart
+.PHONY: help check networks create-vm vm-ip coolify-command mdns install-autostart uninstall-autostart
 
 help:
 	@printf '%s\n' \
@@ -13,7 +13,8 @@ help:
 		'  make vm-ip                         Print VM IP information' \
 		'  make coolify-command               Print the Coolify install command' \
 		'  MDNS_INTERFACE=enp0s2 make mdns     Enable minicel.local dashboard shortcut' \
-		'  make install-autostart             Start the VM when this macOS user logs in'
+		'  make install-autostart             Start the VM when this macOS user logs in' \
+		'  make uninstall-autostart           Remove the login-time autostart LaunchAgent'
 
 check:
 	@./scripts/check-multipass.sh
@@ -35,3 +36,6 @@ mdns:
 
 install-autostart:
 	@./scripts/install-macos-autostart.sh
+
+uninstall-autostart:
+	@./scripts/install-macos-autostart.sh --uninstall

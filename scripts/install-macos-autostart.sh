@@ -14,6 +14,7 @@ you log in after a reboot.
 
 Options:
   --name <name>       VM name. Default: coolify
+  --uninstall         Bootout and remove the LaunchAgent and wrapper script.
   -h, --help          Show this help.
 
 Environment:
@@ -28,12 +29,17 @@ START_SCRIPT="$STATE_DIR/start-coolify-vm.sh"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 USER_ID="$(id -u)"
 MULTIPASS_BIN="$(command -v multipass || true)"
+UNINSTALL=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --name)
       VM_NAME="${2:-}"
       shift 2
+      ;;
+    --uninstall)
+      UNINSTALL=1
+      shift
       ;;
     -h|--help)
       usage
@@ -46,6 +52,24 @@ while [[ $# -gt 0 ]]; do
 done
 
 [[ "$(uname -s)" == "Darwin" ]] || die "this autostart helper is for macOS only"
+
+if [[ "$UNINSTALL" == "1" ]]; then
+  note "About to uninstall macOS login autostart for VM '$VM_NAME'."
+  note "This removes:"
+  note "  $START_SCRIPT"
+  note "  $PLIST"
+  note "Logs at $STATE_DIR/autostart.log are kept."
+  confirm_or_exit "Continue?"
+
+  launchctl bootout "gui/$USER_ID/$LABEL" >/dev/null 2>&1 || true
+  rm -f "$PLIST"
+  rm -f "$START_SCRIPT"
+
+  note ""
+  note "Autostart uninstalled."
+  exit 0
+fi
+
 [[ -n "$MULTIPASS_BIN" ]] || die "Multipass is not installed or not on PATH"
 
 require_multipass
