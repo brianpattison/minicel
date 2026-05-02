@@ -20,6 +20,25 @@ Apple Bonjour/mDNS uses `.local`, so app hostnames under `.local` can behave
 surprisingly across Macs and iOS devices. `home.arpa` is reserved for home
 networks by RFC 8375.
 
+## Zero-Config Dashboard Shortcut
+
+If you need a dashboard name before router DNS is configured, enable mDNS inside
+the VM and advertise a single host name:
+
+```text
+http://minicel.local:8000
+```
+
+This is useful for reaching the Coolify dashboard from another Mac on the same
+LAN, but it is not a replacement for DNS:
+
+- It is not wildcard DNS.
+- It does not give app names like `my-app.mini.home.arpa`.
+- It does not provide trusted HTTPS certificates.
+
+Keep using `*.mini.home.arpa` for app domains once router DNS, Pi-hole, AdGuard,
+or dnsmasq is available.
+
 ## Checklist
 
 - [ ] Reserve the Coolify VM IP in DHCP or the router.

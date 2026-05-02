@@ -17,7 +17,10 @@ note "Addresses from Multipass:"
 multipass list --format csv | awk -F, -v vm="$VM_NAME" 'NR == 1 || $1 == vm {print}'
 note ""
 note "IPv4 addresses from inside the VM:"
-multipass exec "$VM_NAME" -- sh -lc "ip -4 -br address show scope global | awk '{print \$1 \" \" \$3}'"
+if ! multipass exec "$VM_NAME" -- sh -lc "ip -4 -br address show scope global | awk '{print \$1 \" \" \$3}'"; then
+  warn "could not query inside the VM yet; cloud-init or Multipass SSH may still be settling."
+  warn "retry with: make vm-ip"
+fi
 note ""
 note "Use the LAN/bridged address for Coolify and DNS records."
 note "Dashboard after install: http://<coolify-vm-lan-ip>:8000"

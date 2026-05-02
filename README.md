@@ -77,6 +77,17 @@ my-app.mini.home.arpa -> <Coolify VM LAN IP>
 Avoid `.local` for app names because Apple Bonjour/mDNS uses it. The
 `home.arpa` suffix is a special-use home networking domain defined by RFC 8375.
 
+For a zero-router-config dashboard shortcut, the VM can advertise a single
+Bonjour name such as:
+
+```text
+http://minicel.local:8000
+```
+
+Use that only as a convenience for the Coolify dashboard. Bonjour/mDNS does not
+give wildcard app DNS, so deployed apps should still move to
+`*.mini.home.arpa` through router DNS, Pi-hole, AdGuard, or dnsmasq.
+
 ## Safety Notes
 
 - No private IPs or secrets are committed.
