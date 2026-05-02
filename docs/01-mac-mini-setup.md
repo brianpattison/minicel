@@ -1,0 +1,97 @@
+# 01 - Mac Mini Setup
+
+Goal: create an Ubuntu 24.04 LTS Multipass VM named `coolify` with bridged
+networking so it can be reached from the MacBook on the LAN.
+
+## Checklist
+
+- [ ] Use Ethernet on the Mac mini if possible.
+- [ ] Install Multipass.
+- [ ] Confirm Multipass works.
+- [ ] List bridgeable network interfaces.
+- [ ] Create the `coolify` VM with the selected interface.
+- [ ] Record the VM LAN IP outside this repo.
+
+## Install Multipass
+
+The official macOS install path is the Canonical `.pkg` installer:
+
+https://canonical.com/multipass/install
+
+After installing:
+
+```sh
+multipass version
+```
+
+This repo also has a checker:
+
+```sh
+make check
+```
+
+If you prefer Homebrew, the checker can run the cask installer after
+confirmation:
+
+```sh
+./scripts/check-multipass.sh --install-with-homebrew
+```
+
+## Pick a Network Interface
+
+List interfaces:
+
+```sh
+make networks
+```
+
+Pick the wired Ethernet interface when available. Multipass bridged networking
+can work over Wi-Fi on some setups, but Ethernet is usually steadier for a
+server-like VM.
+
+## Create the VM
+
+Create the VM:
+
+```sh
+NETWORK_INTERFACE=<interface-name> make create-vm
+```
+
+Example shape only:
+
+```sh
+NETWORK_INTERFACE=en0 make create-vm
+```
+
+Defaults:
+
+- VM name: `coolify`
+- Ubuntu image: `24.04`
+- CPUs: `4`
+- Memory: `6G`
+- Disk: `80G`
+
+Override them with environment variables:
+
+```sh
+VM_CPUS=6 VM_MEMORY=8G VM_DISK=120G NETWORK_INTERFACE=<interface-name> make create-vm
+```
+
+## Print the VM IP
+
+```sh
+make vm-ip
+```
+
+The VM can have more than one address. Use the LAN/bridged address for Coolify,
+not the internal Multipass management address.
+
+## Useful VM Commands
+
+```sh
+multipass list
+multipass info coolify
+multipass shell coolify
+multipass stop coolify
+multipass start coolify
+```
